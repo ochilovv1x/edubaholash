@@ -1,13 +1,12 @@
-
+{
+  "id": "/edubaholash/",
   "name": "EduBaholash",
   "short_name": "EduBaholash",
-  "description": "O‘qituvchilar uchun baholash tizimi",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "O‘qituvchilar uchun BSB va CHSB baholarini kiritish, hisoblash va saqlash ilovasi",
+  "start_url": "/edubaholash/",
+  "scope": "/edubaholash/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f1f5fb",
-  "theme_color": "#1769aa",
-  "id": "/edubaholash/",
-  "lang": "uz"
+  "theme_color": "#1769aa"
 }
