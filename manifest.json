@@ -1,5 +1,4 @@
 
-{
   "name": "EduBaholash",
   "short_name": "EduBaholash",
   "description": "O‘qituvchilar uchun baholash tizimi",
@@ -8,5 +7,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f1f5fb",
-  "theme_color": "#1769aa"
+  "theme_color": "#1769aa",
+  "id": "/edubaholash/",
+  "lang": "uz"
 }
