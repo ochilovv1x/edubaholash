@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBaholash</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #26364a;
+}
+header {
+  background: #1769aa;
+  color: white;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+}
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  background: #1769aa;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+.card {
+  background: white;
+  padding: 25px 10px;
+  border-radius: 15px;
+  text-align: center;
+  color: #1769aa;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #0001;
+}
+.card span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #ccd5df;
+  border-radius: 9px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+label {
+  font-weight: bold;
+}
+.student {
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.student input {
+  margin-bottom: 4px;
+}
+#bsbPage {
+  display: none;
+}
+.result {
+  color: #1769aa;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>EduBaholash 🎓</h1>
+  <p>O‘qituvchilar uchun baholash tizimi</p>
+</header>
+
+<div id="home">
+  <h2>Asosiy bo‘limlar</h2>
+  <div class="menu">
+    <div class="card" onclick="openBSB()">
+      <span>📝</span>
+      BSB baholash
+    </div>
+    <div class="card">
+      <span>📚</span>
+      CHSB baholash
+    </div>
+    <div class="card">
+      <span>👨‍🎓</span>
+      O‘quvchilar
+    </div>
+    <div class="card">
+      <span>📊</span>
+      Hisobotlar
+    </div>
+  </div>
+</div>
+
+<div id="bsbPage">
+  <button onclick="goHome()">⬅ Orqaga</button>
+  <h2>📝 BSB baholash</h2>
+
+  <label>Sinf:</label>
+  <input id="className" placeholder="Masalan: 7-A">
+
+  <label>Fan:</label>
+  <input id="subject" placeholder="Masalan: Matematika">
+
+  <label>Maksimal ball:</label>
+  <input id="maxScore" type="number"
+  min="1" placeholder="Masalan: 20"
+  oninput="calculate()">
+
+  <h3>O‘quvchilar ro‘yxati</h3>
+
+  <div id="students"></div>
+
+  <button onclick="addStudent()">+ O‘quvchi qo‘shish</button>
+
+  <h3>Natijalar</h3>
+  <div id="results"></div>
+</div>
+
+<script>
+let count = 0;
+
+function openBSB() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("bsbPage").style.display = "block";
+}
+
+function goHome() {
+  document.getElementById("home").style.display = "block";
+  document.getElementById("bsbPage").style.display = "none";
+}
+
+function addStudent() {
+  count++;
+
+  let div = document.createElement("div");
+  div.className = "student";
+
+  div.innerHTML = `
+    <label>O‘quvchi ${count}</label>
+    <input type="text" placeholder="O‘quvchi ismi"
+    class="studentName">
+
+    <label>Olgan balli:</label>
+    <input type="number" min="0"
+    placeholder="Ball kiriting"
+    class="studentScore"
+    oninput="calculate()">
+
+    <div class="result"></div>
+  `;
+
+  document.getElementById("students").appendChild(div);
+}
+
+function calculate() {
+  let max = Number(document.getElementById("maxScore").value);
+  let students = document.querySelectorAll(".student");
+  let results = document.getElementById("results");
+
+  results.innerHTML = "";
+
+  students.forEach((student, index) => {
+    let name = student.querySelector(".studentName").value;
+    let scoreInput = student.querySelector(".studentScore");
+    let score = Number(scoreInput.value);
+    let output = student.querySelector(".result");
+
+    if (!max || max <= 0 || scoreInput.value === "") {
+      output.innerHTML = "";
+      return;
+    }
+
+    if (score < 0 || score > max) {
+      output.innerHTML = "Ball noto‘g‘ri kiritildi!";
+      return;
+    }
+
+    let percent = (score / max * 100).toFixed(1);
+
+    output.innerHTML =
+      "Natija: " + score + "/" + max +
+      " ball (" + percent + "%)";
+
+    results.innerHTML +=
+      "<p>" + (name || "O‘quvchi " + (index + 1)) +
+      " — " + percent + "%</p>";
+  });
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js")
+    .then(() => console.log("EduBaholash tayyor!"))
+    .catch(error => console.log(error));
+}
+</script>
+</body>
+</html>
+[
